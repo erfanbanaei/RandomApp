@@ -32,6 +32,7 @@ class _PrimaryActionButtonState extends State<PrimaryActionButton> {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final disabled = widget.onPressed == null;
     return GestureDetector(
       onTapDown: (_) => _setPressed(true),
@@ -49,7 +50,7 @@ class _PrimaryActionButtonState extends State<PrimaryActionButton> {
             borderRadius: BorderRadius.circular(20),
             gradient: LinearGradient(
               colors: disabled
-                  ? [AppColors.surface, AppColors.surface]
+                  ? [palette.surface, palette.surface]
                   : [widget.accent.color, widget.accent.colorSoft],
             ),
             boxShadow: disabled
@@ -66,13 +67,13 @@ class _PrimaryActionButtonState extends State<PrimaryActionButton> {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (widget.icon != null) ...[
-                Icon(widget.icon, color: AppColors.background, size: 20),
+                Icon(widget.icon, color: palette.onAccent, size: 20),
                 const SizedBox(width: 10),
               ],
               Text(
                 widget.label,
                 style: TextStyle(
-                  color: disabled ? AppColors.textFaint : AppColors.background,
+                  color: disabled ? palette.textFaint : palette.onAccent,
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0.2,

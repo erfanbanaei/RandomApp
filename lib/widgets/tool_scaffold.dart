@@ -20,12 +20,13 @@ class ToolScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: palette.background,
       body: DecoratedBox(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
-            colors: AppColors.backgroundGradient,
+            colors: palette.backgroundGradient,
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
           ),
@@ -34,13 +35,18 @@ class ToolScaffold extends StatelessWidget {
           child: Column(
             children: [
               Padding(
-                padding: const EdgeInsets.fromLTRB(8, 4, 20, 4),
+                padding: const EdgeInsetsDirectional.fromSTEB(8, 4, 20, 4),
                 child: Row(
                   children: [
                     IconButton(
                       onPressed: () => Navigator.of(context).maybePop(),
+                      // arrow_back_ios_new_rounded already has
+                      // matchTextDirection: true baked into its IconData, so
+                      // Flutter mirrors it for RTL on its own — manually
+                      // swapping to a different (also auto-mirrored) icon
+                      // here double-flipped it back to pointing the wrong way.
                       icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 18),
-                      color: AppColors.textSecondary,
+                      color: palette.textSecondary,
                     ),
                     Expanded(
                       child: Text(
@@ -51,7 +57,10 @@ class ToolScaffold extends StatelessWidget {
                             ),
                       ),
                     ),
-                    SizedBox(width: trailing == null ? 40 : 0, child: trailing),
+                    SizedBox(
+                      width: 44,
+                      child: trailing ?? const SizedBox.shrink(),
+                    ),
                   ],
                 ),
               ),

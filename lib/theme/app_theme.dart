@@ -1,34 +1,10 @@
 import 'package:flutter/material.dart';
+import 'app_palette.dart';
 
-/// Central color palette — a dark, "premium casino" feel that stays calm
-/// (near-black base) with a single warm gold accent so the UI never feels
-/// noisy even though each tool has its own secondary tint.
-class AppColors {
-  AppColors._();
+export 'app_palette.dart';
 
-  static const Color background = Color(0xFF0B0D12);
-  static const Color backgroundAlt = Color(0xFF12151C);
-  static const Color surface = Color(0xFF1A1E27);
-  static const Color surfaceBorder = Color(0x1AFFFFFF);
-
-  static const Color gold = Color(0xFFF2B705);
-  static const Color goldSoft = Color(0xFFF7D774);
-
-  static const Color textPrimary = Color(0xFFF5F6F8);
-  static const Color textSecondary = Color(0xFF8A90A2);
-  static const Color textFaint = Color(0xFF565C6E);
-
-  static const Color success = Color(0xFF4ADE80);
-  static const Color danger = Color(0xFFFF6B6B);
-
-  static const List<Color> backgroundGradient = [
-    Color(0xFF0B0D12),
-    Color(0xFF14171F),
-  ];
-}
-
-/// Each tool gets a distinct accent so its screen feels tailored, while
-/// still sharing the same dark surface + typography system.
+/// Each tool gets a distinct accent so its screen feels tailored. These stay
+/// fixed across light/dark mode — they're saturated enough to read on both.
 class ToolAccent {
   final Color color;
   final Color colorSoft;
@@ -52,41 +28,56 @@ class ToolAccents {
 class AppTheme {
   AppTheme._();
 
-  static ThemeData get dark {
-    final base = ThemeData.dark(useMaterial3: true);
+  static const _brandGold = Color(0xFFF2B705);
+  static const _brandGoldSoft = Color(0xFFF7D774);
+  static const fontFamily = 'IRANSans';
+
+  static ThemeData get dark => _build(AppPalette.dark, Brightness.dark);
+  static ThemeData get light => _build(AppPalette.light, Brightness.light);
+
+  static ThemeData _build(AppPalette palette, Brightness brightness) {
+    final base = ThemeData(brightness: brightness, useMaterial3: true);
+
+    final textTheme = base.textTheme
+        .apply(
+          fontFamily: fontFamily,
+          bodyColor: palette.textPrimary,
+          displayColor: palette.textPrimary,
+        )
+        .copyWith(
+          displaySmall: TextStyle(
+            fontFamily: fontFamily,
+            fontSize: 30,
+            fontWeight: FontWeight.w700,
+            letterSpacing: -0.5,
+            color: palette.textPrimary,
+          ),
+          titleLarge: TextStyle(
+            fontFamily: fontFamily,
+            fontSize: 20,
+            fontWeight: FontWeight.w600,
+            letterSpacing: -0.2,
+            color: palette.textPrimary,
+          ),
+          bodyMedium: TextStyle(
+            fontFamily: fontFamily,
+            fontSize: 15,
+            fontWeight: FontWeight.w400,
+            color: palette.textSecondary,
+            height: 1.4,
+          ),
+        );
 
     return base.copyWith(
-      scaffoldBackgroundColor: AppColors.background,
+      scaffoldBackgroundColor: palette.background,
       colorScheme: base.colorScheme.copyWith(
-        primary: AppColors.gold,
-        secondary: AppColors.goldSoft,
-        surface: AppColors.surface,
+        primary: _brandGold,
+        secondary: _brandGoldSoft,
+        surface: palette.surface,
+        brightness: brightness,
       ),
-      textTheme: base.textTheme
-          .apply(
-            bodyColor: AppColors.textPrimary,
-            displayColor: AppColors.textPrimary,
-          )
-          .copyWith(
-            displaySmall: const TextStyle(
-              fontSize: 30,
-              fontWeight: FontWeight.w700,
-              letterSpacing: -0.5,
-              color: AppColors.textPrimary,
-            ),
-            titleLarge: const TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w600,
-              letterSpacing: -0.2,
-              color: AppColors.textPrimary,
-            ),
-            bodyMedium: const TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w400,
-              color: AppColors.textSecondary,
-              height: 1.4,
-            ),
-          ),
+      textTheme: textTheme,
+      primaryTextTheme: textTheme,
       splashFactory: NoSplash.splashFactory,
       highlightColor: Colors.transparent,
       pageTransitionsTheme: const PageTransitionsTheme(
@@ -95,6 +86,7 @@ class AppTheme {
           TargetPlatform.iOS: FadeThroughPageTransitionsBuilder(),
         },
       ),
+      extensions: [palette],
     );
   }
 }

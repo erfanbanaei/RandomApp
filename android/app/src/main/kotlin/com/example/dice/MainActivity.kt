@@ -1,4 +1,4 @@
-package com.example.dice
+package ir.erfanbanaei.random
 
 import io.flutter.embedding.android.FlutterActivity
 

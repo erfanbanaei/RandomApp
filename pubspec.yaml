@@ -7,13 +7,57 @@ environment:
   sdk: ^3.9.2
 
 dependencies:
+  audioplayers: ^6.7.1
   flutter:
+    sdk: flutter
+  flutter_localizations:
     sdk: flutter
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.14.4
+  flutter_native_splash: ^2.4.7
 
 flutter:
   uses-material-design: true
+
+  assets:
+    - assets/logo.png
+
+  fonts:
+    - family: IRANSans
+      fonts:
+        - asset: assets/fonts/IRANYekanLight.ttf
+          weight: 300
+        - asset: assets/fonts/IRANYekanRegular.ttf
+          weight: 400
+        - asset: assets/fonts/IRANYekanMedium.ttf
+          weight: 500
+        - asset: assets/fonts/IRANYekanBold.ttf
+          weight: 700
+        - asset: assets/fonts/IRANYekanExtraBold.ttf
+          weight: 800
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  macos:
+    generate: true
+  windows:
+    generate: true
+  image_path: "assets/logo.png"
+  min_sdk_android: 21
+
+# Native splash is a clean solid brand color only — the busy logo used to
+# get circular-cropped and looked messy. The in-app SplashScreen renders the
+# logo + wordmark elegantly once Flutter is up.
+flutter_native_splash:
+  color: "#0B0D12"
+  color_dark: "#0B0D12"
+  android_12:
+    color: "#0B0D12"
+  android: true
+  ios: true
+  web: false
