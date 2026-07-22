@@ -7,10 +7,10 @@
 <img width="1376" height="768" alt="photo_2026-07-21_03-02-43" src="https://github.com/user-attachments/assets/7c465d1e-accb-4858-9eb5-79c54eb0e748" />
 
   <p>
-    <a href="#">
+    <a href="https://myket.ir/app/ir.erfanbanaei.random">
       <img alt="Download from Myket" src="https://img.shields.io/badge/دانلود از-Myket-1a9cd8?style=for-the-badge">
     </a>
-    <a href="#">
+    <a href="https://cafebazaar.ir/app/ir.erfanbanaei.random">
       <img alt="Download from Cafe Bazaar" src="https://img.shields.io/badge/دانلود از-Cafe%20Bazaar-c6303e?style=for-the-badge">
     </a>
   </p>
