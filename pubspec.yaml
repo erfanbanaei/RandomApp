@@ -47,6 +47,10 @@ flutter_launcher_icons:
     generate: true
   windows:
     generate: true
+  web:
+    generate: true
+    background_color: "#0B0D12"
+    theme_color: "#0B0D12"
   image_path: "assets/logo.png"
   min_sdk_android: 21
 
